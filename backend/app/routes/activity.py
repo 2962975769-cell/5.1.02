@@ -1,10 +1,135 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from app.models import db, Activity, ActivityRecord, User, GroupMember
 from app.services import CarbonCalculator, AmapService, GamificationService
 from app.routes.auth import token_required
 from datetime import date, datetime, timedelta
+from typing import List, Tuple
+import math
 
 activity_bp = Blueprint('activity', __name__)
+
+VALID_ACTIVITY_TYPES = {
+    'walking', 'biking', 'no_plastic', 'vegetarian',
+    'local_food', 'energy_saving', 'recycling', 'compost',
+    'public_transport'
+}
+
+MAX_TRAJECTORY_POINTS = 10000
+MIN_TRAJECTORY_POINTS = 2
+MAX_DISTANCE_PER_HOUR = {
+    'walking': 10.0,
+    'biking': 40.0,
+    'public_transport': 60.0
+}
+
+MIN_VALUE = 0.0
+MAX_VALUE = 1000.0
+
+MAX_REQUESTS_PER_MINUTE = 30
+MAX_REQUESTS_PER_HOUR = 500
+
+user_request_log = {}
+
+
+def is_request_rate_limited(user_id: int) -> bool:
+    now = datetime.utcnow()
+    minute_ago = now - timedelta(minutes=1)
+    hour_ago = now - timedelta(hours=1)
+
+    if user_id not in user_request_log:
+        user_request_log[user_id] = []
+
+    log = user_request_log[user_id]
+    log = [t for t in log if t > minute_ago]
+    user_request_log[user_id] = log
+
+    if len(log) >= MAX_REQUESTS_PER_MINUTE:
+        return True
+
+    return False
+
+
+def validate_trajectory(points: List[List[float]], activity_type: str, duration_minutes: float) -> Tuple[bool, str, float]:
+    if not points or len(points) < MIN_TRAJECTORY_POINTS:
+        return True, 'No valid trajectory', 0.0
+
+    if len(points) > MAX_TRAJECTORY_POINTS:
+        return False, 'Too many trajectory points', 0.0
+
+    total_distance = 0.0
+    valid_points = []
+
+    for i, point in enumerate(points):
+        if len(point) != 2:
+            continue
+
+        lat, lng = float(point[0]), float(point[1])
+
+        if not (-90 <= lat <= 90) or not (-180 <= lng <= 180):
+            continue
+
+        valid_points.append((lat, lng))
+
+    if len(valid_points) < MIN_TRAJECTORY_POINTS:
+        return True, 'Not enough valid points', 0.0
+
+    for i in range(1, len(valid_points)):
+        segment_distance = CarbonCalculator.haversine_distance(
+            valid_points[i-1][0], valid_points[i-1][1],
+            valid_points[i][0], valid_points[i][1]
+        )
+
+        if segment_distance > 10.0:
+            continue
+
+        total_distance += segment_distance
+
+    if duration_minutes > 0 and activity_type in MAX_DISTANCE_PER_HOUR:
+        max_possible = MAX_DISTANCE_PER_HOUR[activity_type] * (duration_minutes / 60.0)
+        if total_distance > max_possible * 1.5:
+            return False, f'Distance {total_distance:.2f}km exceeds reasonable limit for {activity_type}', 0.0
+
+    return True, 'Valid trajectory', round(total_distance, 4)
+
+
+def validate_value(value: float, activity_type: str) -> Tuple[bool, str]:
+    if value < MIN_VALUE:
+        return False, 'Value cannot be negative'
+
+    if value > MAX_VALUE:
+        return False, f'Value {value} exceeds maximum allowed {MAX_VALUE}'
+
+    if activity_type in ['no_plastic', 'vegetarian', 'local_food', 'energy_saving', 'recycling', 'compost']:
+        if value > 100.0:
+            return False, f'Value {value} is too high for activity type {activity_type}'
+
+    return True, 'Valid value'
+
+
+def validate_timestamps(start_time: float, end_time: float, pause_duration: float) -> Tuple[bool, str, float]:
+    now = datetime.utcnow().timestamp() * 1000
+
+    if start_time > now + 300000:
+        return False, 'Start time cannot be in the future', 0
+
+    if end_time > now + 300000:
+        return False, 'End time cannot be in the future', 0
+
+    if end_time < start_time:
+        return False, 'End time cannot be before start time', 0
+
+    duration = end_time - start_time - pause_duration
+
+    if duration < 0:
+        return False, 'Invalid pause duration', 0
+
+    max_duration = 24 * 60 * 60 * 1000
+    if duration > max_duration:
+        return False, 'Activity duration exceeds 24 hours', 0
+
+    duration_minutes = duration / 60000
+
+    return True, 'Valid timestamps', duration_minutes
 
 
 @activity_bp.route('/list', methods=['GET'])
@@ -17,14 +142,69 @@ def get_activities(current_user):
 @activity_bp.route('/track', methods=['POST'])
 @token_required
 def track_activity(current_user):
+    if is_request_rate_limited(current_user.id):
+        return jsonify({
+            'error': 'Too many requests. Please wait a moment and try again.'
+        }), 429
+
     data = request.get_json()
 
+    if not data:
+        return jsonify({'error': 'No data provided'}), 400
+
     activity_type = data.get('activity_type')
-    value = data.get('value', 0.0)
-    group_id = data.get('group_id')
 
     if not activity_type:
         return jsonify({'error': 'Activity type is required'}), 400
+
+    if activity_type not in VALID_ACTIVITY_TYPES:
+        return jsonify({
+            'error': f'Invalid activity type: {activity_type}',
+            'valid_types': list(VALID_ACTIVITY_TYPES)
+        }), 400
+
+    value = float(data.get('value', 0.0)) if data.get('value') is not None else 0.0
+    trajectory = data.get('trajectory')
+    group_id = data.get('group_id')
+
+    start_time = data.get('start_time')
+    end_time = data.get('end_time')
+    pause_duration = data.get('pause_duration', 0)
+
+    duration_minutes = 0.0
+    if start_time and end_time:
+        valid, msg, duration_minutes = validate_timestamps(
+            float(start_time), float(end_time), float(pause_duration)
+        )
+        if not valid:
+            current_app.logger.warning(f'Invalid timestamps for user {current_user.id}: {msg}')
+
+    if trajectory and len(trajectory) >= MIN_TRAJECTORY_POINTS:
+        valid, msg, calculated_distance = validate_trajectory(
+            trajectory, activity_type, duration_minutes
+        )
+
+        if not valid:
+            current_app.logger.warning(
+                f'Trajectory validation failed for user {current_user.id}: {msg}'
+            )
+            return jsonify({'error': 'Invalid activity data'}), 400
+
+        if calculated_distance > 0:
+            value = calculated_distance
+            current_app.logger.info(
+                f'Using calculated distance {value}km for user {current_user.id} (type: {activity_type})'
+            )
+    else:
+        valid, msg = validate_value(value, activity_type)
+        if not valid:
+            current_app.logger.warning(
+                f'Value validation failed for user {current_user.id}: {msg}'
+            )
+            return jsonify({'error': 'Invalid activity value'}), 400
+
+    if value <= 0:
+        return jsonify({'error': 'Activity value must be greater than 0'}), 400
 
     activity = Activity.query.filter_by(type=activity_type, is_active=True).first()
 
@@ -43,18 +223,31 @@ def track_activity(current_user):
     location_name = None
 
     if location_lat and location_lng:
-        amap = AmapService()
-        location_name = amap.get_location_name(location_lat, location_lng)
-
-    points = data.get('trajectory')
-    if points and len(points) >= 2:
-        value = CarbonCalculator.calculate_route_distance(points)
+        try:
+            lat = float(location_lat)
+            lng = float(location_lng)
+            if -90 <= lat <= 90 and -180 <= lng <= 180:
+                amap = AmapService()
+                location_name = amap.get_location_name(lat, lng)
+        except (ValueError, TypeError):
+            current_app.logger.warning(f'Invalid location coordinates: {location_lat}, {location_lng}')
 
     carbon_saved = CarbonCalculator.calculate_carbon_saved(activity_type, value)
 
+    if carbon_saved <= 0:
+        current_app.logger.warning(
+            f'Invalid carbon calculation for user {current_user.id}: {carbon_saved}'
+        )
+        return jsonify({'error': 'Failed to calculate carbon savings'}), 500
+
     activity_date = data.get('activity_date')
     if activity_date:
-        activity_date = date.fromisoformat(activity_date)
+        try:
+            activity_date = date.fromisoformat(activity_date)
+            if activity_date > date.today():
+                return jsonify({'error': 'Activity date cannot be in the future'}), 400
+        except ValueError:
+            activity_date = date.today()
     else:
         activity_date = date.today()
 
@@ -97,18 +290,25 @@ def track_activity(current_user):
     response = {
         'record': record.to_dict(),
         'carbon_saved': round(carbon_saved, 4),
+        'calculated_distance': round(value, 2) if trajectory else None,
         'user': {
             'total_carbon_saved': round(current_user.total_carbon_saved, 2),
             'total_activities': current_user.total_activities,
             'streak_days': current_user.streak_days
         },
-        'progress': progress
+        'progress': progress,
+        'server_timestamp': datetime.utcnow().isoformat()
     }
 
     if achievements:
         response['achievements_unlocked'] = achievements
     if discount:
         response['discount_unlocked'] = discount
+
+    current_app.logger.info(
+        f'Activity tracked: user={current_user.id}, type={activity_type}, '
+        f'value={value}, carbon={carbon_saved}'
+    )
 
     return jsonify(response)
 
@@ -119,21 +319,37 @@ def get_history(current_user):
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 20, type=int)
 
+    per_page = min(per_page, 100)
+    if page < 1:
+        page = 1
+
     query = ActivityRecord.query.filter_by(
         user_id=current_user.id
     ).order_by(ActivityRecord.activity_date.desc())
 
     group_id = request.args.get('group_id')
     if group_id:
-        query = query.filter_by(group_id=group_id)
+        try:
+            group_id = int(group_id)
+            query = query.filter_by(group_id=group_id)
+        except (ValueError, TypeError):
+            pass
 
     start_date = request.args.get('start_date')
     if start_date:
-        query = query.filter(ActivityRecord.activity_date >= date.fromisoformat(start_date))
+        try:
+            start_date_obj = date.fromisoformat(start_date)
+            query = query.filter(ActivityRecord.activity_date >= start_date_obj)
+        except ValueError:
+            pass
 
     end_date = request.args.get('end_date')
     if end_date:
-        query = query.filter(ActivityRecord.activity_date <= date.fromisoformat(end_date))
+        try:
+            end_date_obj = date.fromisoformat(end_date)
+            query = query.filter(ActivityRecord.activity_date <= end_date_obj)
+        except ValueError:
+            pass
 
     pagination = query.paginate(page=page, per_page=per_page, error_out=False)
 
@@ -148,7 +364,8 @@ def get_history(current_user):
         'pages': pagination.pages,
         'current_page': page,
         'has_next': pagination.has_next,
-        'has_prev': pagination.has_prev
+        'has_prev': pagination.has_prev,
+        'per_page': per_page
     })
 
 
@@ -198,7 +415,8 @@ def get_summary(current_user):
         'period': period,
         'progress': progress,
         'heatmap': heatmap,
-        'activity_breakdown': activity_types
+        'activity_breakdown': activity_types,
+        'server_timestamp': datetime.utcnow().isoformat()
     })
 
 
