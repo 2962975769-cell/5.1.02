@@ -1,0 +1,381 @@
+.profile-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 40rpx;
+}
+
+.profile-header {
+  position: relative;
+  padding: 60rpx 30rpx 80rpx;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.user-info-section {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-placeholder {
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.user-details {
+  margin-left: 24rpx;
+  flex: 1;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.eco-level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+}
+
+.eco-level-badge .level-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.eco-level-badge .level-name {
+  font-size: 24rpx;
+  color: #FFFFFF;
+}
+
+.stats-overview {
+  margin: -40rpx 20rpx 20rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.overview-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.overview-item {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  box-sizing: border-box;
+}
+
+.overview-item:nth-child(1),
+.overview-item:nth-child(2) {
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.overview-item:nth-child(odd) {
+  border-right: 1rpx solid #F0F0F0;
+}
+
+.overview-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2E7D32;
+  margin-bottom: 8rpx;
+}
+
+.overview-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.level-progress {
+  margin: 0 20rpx 20rpx;
+}
+
+.level-info {
+  margin-top: 16rpx;
+}
+
+.current-level {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.level-icon-large {
+  font-size: 56rpx;
+  margin-right: 20rpx;
+}
+
+.current-level .level-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.current-level .level-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.current-level .level-num {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.progress-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.progress-current {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.progress-next {
+  font-size: 24rpx;
+  color: #2E7D32;
+}
+
+.progress-bar {
+  height: 16rpx;
+  background-color: #E0E0E0;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  border-radius: 8rpx;
+}
+
+.next-achievement {
+  margin: 0 20rpx 20rpx;
+}
+
+.achievement-preview {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.achievement-icon-preview {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.achievement-preview .achievement-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-preview .achievement-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.achievement-preview .achievement-desc {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.achievement-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.achievement-progress .progress-num {
+  font-size: 24rpx;
+  color: #2E7D32;
+  margin-bottom: 8rpx;
+}
+
+.mini-progress-bar {
+  width: 100rpx;
+  height: 8rpx;
+  background-color: #E0E0E0;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background-color: #4CAF50;
+  border-radius: 4rpx;
+}
+
+.discounts-section {
+  margin: 0 20rpx 20rpx;
+}
+
+.discount-list {
+  margin-top: 16rpx;
+}
+
+.discount-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+  border-radius: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.discount-item:last-child {
+  margin-bottom: 0;
+}
+
+.discount-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.discount-merchant {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #F57C00;
+  margin-bottom: 8rpx;
+}
+
+.discount-value {
+  font-size: 24rpx;
+  color: #FF9800;
+}
+
+.discount-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.discount-code {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #E65100;
+  margin-bottom: 8rpx;
+}
+
+.discount-valid {
+  font-size: 20rpx;
+  color: #FFB74D;
+}
+
+.menu-section {
+  margin: 0 20rpx 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #CCCCCC;
+}
+
+.login-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 40rpx;
+}
+
+.prompt-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.prompt-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.prompt-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.prompt-desc {
+  font-size: 26rpx;
+  color: #999999;
+  margin-bottom: 40rpx;
+  line-height: 1.6;
+}
+
+.logout-section {
+  margin: 40rpx 20rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 28rpx;
+  background-color: #FFFFFF;
+  border: 1rpx solid #EEEEEE;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+}

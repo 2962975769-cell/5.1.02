@@ -1,0 +1,144 @@
+<view class="profile-page">
+  <view class="profile-header" wx:if="{{userInfo}}">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="user-info-section">
+        <image class="avatar avatar-large" src="{{userInfo.avatar_url}}" wx:if="{{userInfo.avatar_url}}" mode="aspectFill" />
+        <view class="avatar-placeholder avatar-large" wx:else>
+          <text class="avatar-text">{{userInfo.nickname ? userInfo.nickname[0] : '用'}}</text>
+        </view>
+        <view class="user-details">
+          <text class="nickname">{{userInfo.nickname}}</text>
+          <view class="eco-level-badge">
+            <text class="level-icon">{{dashboard.eco_level.icon}}</text>
+            <text class="level-name">{{dashboard.eco_level.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-overview card" wx:if="{{dashboard}}">
+    <view class="overview-grid">
+      <view class="overview-item">
+        <text class="overview-value">{{dashboard.profile.total_carbon_saved}}</text>
+        <text class="overview-label">累计减碳(kg)</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value">{{dashboard.profile.total_activities}}</text>
+        <text class="overview-label">环保活动</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value">{{dashboard.profile.streak_days}}</text>
+        <text class="overview-label">连续打卡</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value">{{dashboard.achievements.unlocked.length}}/{{dashboard.achievements.total_count}}</text>
+        <text class="overview-label">解锁成就</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="level-progress card" wx:if="{{dashboard}}">
+    <view class="card-header">
+      <text class="card-title">等级进度</text>
+    </view>
+    <view class="level-info">
+      <view class="current-level">
+        <text class="level-icon-large">{{dashboard.eco_level.icon}}</text>
+        <view class="level-text">
+          <text class="level-name">{{dashboard.eco_level.name}}</text>
+          <text class="level-num">Lv.{{dashboard.eco_level.level}}</text>
+        </view>
+      </view>
+      <view class="progress-section">
+        <view class="progress-text">
+          <text class="progress-current">进度: {{(dashboard.eco_level.progress * 100).toFixed(0)}}%</text>
+          <text class="progress-next" wx:if="{{dashboard.eco_level.next_level}}">下一级: {{dashboard.eco_level.next_level}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-bar-fill" style="width: {{dashboard.eco_level.progress * 100}}%;"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="next-achievement card" wx:if="{{dashboard && dashboard.achievements.next}}">
+    <view class="card-header">
+      <text class="card-title">下一个成就</text>
+    </view>
+    <view class="achievement-preview">
+      <text class="achievement-icon-preview">{{dashboard.achievements.next.icon}}</text>
+      <view class="achievement-info">
+        <text class="achievement-name">{{dashboard.achievements.next.name}}</text>
+        <text class="achievement-desc">{{dashboard.achievements.next.description}}</text>
+      </view>
+      <view class="achievement-progress">
+        <text class="progress-num">{{dashboard.achievements.next.current}}/{{dashboard.achievements.next.required}}</text>
+        <view class="mini-progress-bar">
+          <view class="mini-progress-fill" style="width: {{dashboard.achievements.next.progress * 100}}%;"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="discounts-section card" wx:if="{{dashboard && dashboard.discounts.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">我的优惠券</text>
+      <text class="more-link" bindtap="goToAchievements">查看全部 ></text>
+    </view>
+    <view class="discount-list">
+      <view class="discount-item" wx:for="{{dashboard.discounts}}" wx:key="id" wx:if="{{index < 2}}">
+        <view class="discount-left">
+          <text class="discount-merchant">{{item.merchant_name}}</text>
+          <text class="discount-value">{{item.discount_value}}</text>
+        </view>
+        <view class="discount-right">
+          <text class="discount-code">{{item.code}}</text>
+          <text class="discount-valid">有效期至 {{formatDate(item.valid_until)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section card">
+    <view class="menu-item" bindtap="goToAchievements">
+      <view class="menu-icon">🏆</view>
+      <text class="menu-text">成就中心</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="viewHistory">
+      <view class="menu-icon">📊</view>
+      <text class="menu-text">活动记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="viewGroups">
+      <view class="menu-icon">👥</view>
+      <text class="menu-text">我的小组</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="shareApp">
+      <view class="menu-icon">📤</view>
+      <text class="menu-text">分享给好友</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="aboutUs">
+      <view class="menu-icon">ℹ️</view>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="login-prompt" wx:if="{{!userInfo}}">
+    <view class="prompt-content">
+      <text class="prompt-icon">🌱</text>
+      <text class="prompt-title">登录开始你的低碳之旅</text>
+      <text class="prompt-desc">记录环保行为，解锁成就，获取商户折扣</text>
+      <button class="btn btn-primary btn-large" bindtap="handleLogin">立即登录</button>
+    </view>
+  </view>
+
+  <view class="logout-section" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

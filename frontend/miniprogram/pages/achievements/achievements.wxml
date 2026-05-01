@@ -1,0 +1,116 @@
+<view class="achievements-page">
+  <view class="stats-header">
+    <view class="stat-item">
+      <text class="stat-value">{{unlockedCount}}</text>
+      <text class="stat-label">已解锁</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{totalCount}}</text>
+      <text class="stat-label">总成就</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{completionRate}}%</text>
+      <text class="stat-label">完成率</text>
+    </view>
+  </view>
+
+  <view class="tabs-section">
+    <view class="tab {{activeTab === 'unlocked' ? 'active' : ''}}" bindtap="switchTab" data-tab="unlocked">
+      <text class="tab-text">已解锁</text>
+    </view>
+    <view class="tab {{activeTab === 'locked' ? 'active' : ''}}" bindtap="switchTab" data-tab="locked">
+      <text class="tab-text">待解锁</text>
+    </view>
+  </view>
+
+  <view class="achievements-list" wx:if="{{activeTab === 'unlocked'}}">
+    <view class="achievement-card card" wx:for="{{unlockedAchievements}}" wx:key="key">
+      <view class="achievement-left">
+        <view class="achievement-icon unlocked">
+          <text class="icon-text">{{item.icon}}</text>
+        </view>
+      </view>
+      <view class="achievement-center">
+        <text class="achievement-name">{{item.name}}</text>
+        <text class="achievement-desc">{{item.description}}</text>
+        <text class="unlock-time" wx:if="{{item.unlocked_at}}">解锁于: {{formatTime(item.unlocked_at)}}</text>
+      </view>
+      <view class="achievement-right">
+        <view class="reward-badge">
+          <text class="reward-icon">✨</text>
+          <text class="reward-points">+{{item.reward_points}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{unlockedAchievements.length === 0}}">
+      <text class="empty-icon">🏆</text>
+      <text class="empty-text">还没有解锁成就</text>
+      <text class="empty-desc">继续记录环保行为，解锁更多成就</text>
+    </view>
+  </view>
+
+  <view class="achievements-list" wx:if="{{activeTab === 'locked'}}">
+    <view class="achievement-card card" wx:for="{{lockedAchievements}}" wx:key="key">
+      <view class="achievement-left">
+        <view class="achievement-icon locked">
+          <text class="icon-text">{{item.icon}}</text>
+        </view>
+      </view>
+      <view class="achievement-center">
+        <text class="achievement-name locked-text">{{item.name}}</text>
+        <text class="achievement-desc locked-text">{{item.description}}</text>
+        <view class="progress-info">
+          <view class="progress-bar-small">
+            <view class="progress-fill-small" style="width: {{item.progress * 100}}%;"></view>
+          </view>
+          <text class="progress-text">{{(item.progress * 100).toFixed(0)}}%</text>
+        </view>
+      </view>
+      <view class="achievement-right">
+        <view class="lock-icon">🔒</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{lockedAchievements.length === 0}}">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-text">恭喜！所有成就已解锁</text>
+      <text class="empty-desc">你是真正的环保达人</text>
+    </view>
+  </view>
+
+  <view class="discounts-section" wx:if="{{discounts.length > 0}}">
+    <view class="section-title-wrapper">
+      <text class="section-title">我的商户折扣</text>
+    </view>
+    <view class="discount-cards">
+      <view class="discount-card" wx:for="{{discounts}}" wx:key="id">
+        <view class="discount-main">
+          <view class="discount-value-section">
+            <text class="discount-merchant">{{item.merchant_name}}</text>
+            <text class="discount-value">{{item.discount_value}}</text>
+          </view>
+          <view class="discount-code-section">
+            <text class="code-label">优惠码</text>
+            <text class="discount-code">{{item.code}}</text>
+            <view class="copy-btn" bindtap="copyCode" data-code="{{item.code}}">
+              <text class="copy-text">复制</text>
+            </view>
+          </view>
+        </view>
+        <view class="discount-footer">
+          <text class="valid-text">有效期至 {{formatTime(item.valid_until)}}</text>
+          <text class="status-text" wx:if="{{item.is_used}}">已使用</text>
+          <text class="status-text active" wx:else>可用</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "活动追踪",
+  "requiredPrivateInfos": [
+    "getLocation",
+    "onLocationChange",
+    "startLocationUpdate"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录您的出行轨迹"
+    }
+  }
+}

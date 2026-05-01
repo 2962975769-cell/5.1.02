@@ -1,0 +1,148 @@
+<view class="group-page">
+  <view class="themes-section card">
+    <view class="card-header">
+      <text class="card-title">选择主题</text>
+    </view>
+    <view class="themes-grid">
+      <view class="theme-item {{selectedTheme === item.id ? 'active' : ''}}" 
+            wx:for="{{themes}}" wx:key="id"
+            bindtap="selectTheme" data-theme="{{item.id}}">
+        <text class="theme-icon">{{item.icon}}</text>
+        <text class="theme-name">{{item.name}}</text>
+        <text class="theme-count">{{item.group_count}}个小组</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs-section">
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      <text class="tab-text">全部小组</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 'all'}}"></view>
+    </view>
+    <view class="tab {{activeTab === 'my' ? 'active' : ''}}" bindtap="switchTab" data-tab="my">
+      <text class="tab-text">我的小组</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 'my'}}"></view>
+    </view>
+  </view>
+
+  <view class="groups-list">
+    <view class="group-card card" wx:for="{{groups}}" wx:key="id" bindtap="goToGroupDetail" data-id="{{item.id}}">
+      <view class="group-header">
+        <view class="theme-badge {{item.theme}}">
+          <text class="theme-icon-badge">{{getThemeIcon(item.theme)}}</text>
+          <text class="theme-name-badge">{{item.theme}}</text>
+        </view>
+        <view class="member-badge">
+          <text class="member-icon">👥</text>
+          <text class="member-count">{{item.member_count}}/{{item.max_members}}</text>
+        </view>
+      </view>
+
+      <text class="group-name">{{item.name}}</text>
+      <text class="group-desc" wx:if="{{item.description}}">{{item.description}}</text>
+
+      <view class="group-progress" wx:if="{{item.my_progress}}">
+        <view class="progress-info">
+          <text class="progress-label">我的进度</text>
+          <text class="progress-value">{{item.my_progress.completed_days}}/{{item.goal_days}}天</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-bar-fill" style="width: {{(item.my_progress.completed_days / item.goal_days) * 100}}%;"></view>
+        </view>
+      </view>
+
+      <view class="group-stats">
+        <view class="stat">
+          <text class="stat-value">{{item.group_total_carbon || 0}}</text>
+          <text class="stat-unit">kg CO₂</text>
+        </view>
+        <view class="stat">
+          <text class="stat-value">{{item.goal_days}}</text>
+          <text class="stat-unit">天目标</text>
+        </view>
+        <view class="stat">
+          <text class="status-text {{item.is_member ? 'joined' : ''}}">
+            {{item.is_member ? '已加入' : '未加入'}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{groups.length === 0 && !loading}}">
+      <text class="empty-icon">🌐</text>
+      <text class="empty-text">暂无小组</text>
+      <text class="empty-desc">创建一个属于你的环保小组吧</text>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+
+  <view class="create-fab" bindtap="goToCreateGroup">
+    <text class="fab-icon">+</text>
+    <text class="fab-text">创建小组</text>
+  </view>
+
+  <view class="create-modal" wx:if="{{showCreateModal}}">
+    <view class="modal-overlay" bindtap="closeCreateModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">创建环保小组</text>
+        <view class="close-btn" bindtap="closeCreateModal">×</view>
+      </view>
+
+      <view class="form-section">
+        <view class="form-item">
+          <text class="form-label">小组名称</text>
+          <input class="form-input" placeholder="请输入小组名称" value="{{createForm.name}}" bindinput="onFormInput" data-field="name" maxlength="20" />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">选择主题</text>
+          <view class="theme-selector">
+            <view class="theme-option {{createForm.theme === item.id ? 'selected' : ''}}" 
+                  wx:for="{{themes}}" wx:key="id"
+                  bindtap="selectCreateTheme" data-theme="{{item.id}}">
+              <text class="opt-icon">{{item.icon}}</text>
+              <text class="opt-name">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">目标天数</text>
+          <view class="goal-selector">
+            <view class="goal-option {{createForm.goal_days === 7 ? 'selected' : ''}}" bindtap="selectGoalDays" data-days="7">
+              <text class="goal-days">7天</text>
+            </view>
+            <view class="goal-option {{createForm.goal_days === 14 ? 'selected' : ''}}" bindtap="selectGoalDays" data-days="14">
+              <text class="goal-days">14天</text>
+            </view>
+            <view class="goal-option {{createForm.goal_days === 30 ? 'selected' : ''}}" bindtap="selectGoalDays" data-days="30">
+              <text class="goal-days">30天</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">小组描述</text>
+          <textarea class="form-textarea" placeholder="介绍一下你的小组，让更多人加入..." 
+                    value="{{createForm.description}}" 
+                    bindinput="onFormInput" data-field="description"
+                    maxlength="100" />
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <view class="modal-btn secondary" bindtap="closeCreateModal">
+          <text class="btn-text">取消</text>
+        </view>
+        <view class="modal-btn primary" bindtap="submitCreateGroup">
+          <text class="btn-text">创建</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
