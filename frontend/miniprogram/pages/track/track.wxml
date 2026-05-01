@@ -1,0 +1,141 @@
+<view class="track-page">
+  <view class="mode-selector">
+    <view class="mode-item {{selectedMode === 'walking' ? 'active' : ''}}" 
+          bindtap="selectMode" data-mode="walking">
+      <view class="mode-icon">🚶</view>
+      <text class="mode-text">步行</text>
+    </view>
+    <view class="mode-item {{selectedMode === 'biking' ? 'active' : ''}}"
+          bindtap="selectMode" data-mode="biking">
+      <view class="mode-icon">🚴</view>
+      <text class="mode-text">骑行</text>
+    </view>
+    <view class="mode-item {{selectedMode === 'public_transport' ? 'active' : ''}}"
+          bindtap="selectMode" data-mode="public_transport">
+      <view class="mode-icon">🚌</view>
+      <text class="mode-text">公交</text>
+    </view>
+  </view>
+
+  <view class="track-panel card">
+    <view class="stats-display">
+      <view class="stat-block">
+        <text class="stat-value-large">{{trackingData.distance}}</text>
+        <text class="stat-unit">公里</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-block">
+        <text class="stat-value-large">{{trackingData.duration}}</text>
+        <text class="stat-unit">分钟</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-block">
+        <text class="stat-value-large">{{trackingData.carbonSaved}}</text>
+        <text class="stat-unit">kg CO₂</text>
+      </view>
+    </view>
+
+    <view class="carbon-info" wx:if="{{trackingData.carbonSaved > 0}}">
+      <view class="carbon-icon">🌱</view>
+      <view class="carbon-text">
+        <text class="carbon-title">环保成就</text>
+        <text class="carbon-desc">{{getCarbonEquivalent(trackingData.carbonSaved)}}</text>
+      </view>
+    </view>
+
+    <view class="progress-section" wx:if="{{currentGroup}}">
+      <text class="section-title">小组贡献</text>
+      <view class="group-info">
+        <text class="group-name">{{currentGroup.name}}</text>
+        <text class="group-contribution">已贡献 {{groupContribution}} kg</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="map-container card" wx:if="{{isTracking || hasTrajectory}}">
+    <map 
+      id="trackMap"
+      longitude="{{currentLocation.lng}}"
+      latitude="{{currentLocation.lat}}"
+      scale="15"
+      markers="{{markers}}"
+      polyline="{{polyline}}"
+      show-location
+    />
+    <view class="map-legend">
+      <text class="legend-text">轨迹长度: {{trackingData.distance}} 公里</text>
+    </view>
+  </view>
+
+  <view class="group-selector card">
+    <view class="section-header" bindtap="toggleGroupPicker">
+      <text class="section-title">选择小组</text>
+      <view class="picker-trigger">
+        <text class="group-name-selected">{{currentGroup ? currentGroup.name : '不选择小组'}}</text>
+        <text class="arrow">{{isGroupPickerOpen ? '▲' : '▼'}}</text>
+      </view>
+    </view>
+    
+    <view class="group-list" wx:if="{{isGroupPickerOpen}}">
+      <view class="group-option {{!currentGroup ? 'selected' : ''}}" 
+            bindtap="selectGroup" data-group="{{null}}">
+        <text class="option-text">不选择小组</text>
+      </view>
+      <view class="group-option {{currentGroup && currentGroup.id === item.id ? 'selected' : ''}}" 
+            wx:for="{{myGroups}}" wx:key="id"
+            bindtap="selectGroup" data-group="{{item}}">
+        <view class="option-content">
+          <text class="option-name">{{item.name}}</text>
+          <text class="option-theme">{{item.theme}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="control-section">
+    <view class="control-btn-wrapper" wx:if="{{!isTracking}}">
+      <button class="btn btn-primary btn-large btn-block start-btn" 
+              bindtap="startTracking"
+              disabled="{{!selectedMode}}">
+        <text class="btn-icon">▶️</text>
+        开始追踪
+      </button>
+    </view>
+    
+    <view class="control-buttons" wx:else>
+      <button class="btn btn-secondary pause-btn" 
+              bindtap="pauseTracking" 
+              wx:if="{{!isPaused}}">
+        ⏸️ 暂停
+      </button>
+      <button class="btn btn-primary resume-btn" 
+              bindtap="resumeTracking" 
+              wx:else>
+        ▶️ 继续
+      </button>
+      <button class="btn btn-outline stop-btn" bindtap="stopTracking">
+        ⏹️ 结束
+      </button>
+    </view>
+  </view>
+
+  <view class="activity-list card" wx:if="{{recentActivities.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">最近活动</text>
+    </view>
+    <view class="activity-items">
+      <view class="activity-item" wx:for="{{recentActivities}}" wx:key="id">
+        <view class="activity-icon-wrapper">
+          <text class="activity-icon">{{getActivityIcon(item.activity.type)}}</text>
+        </view>
+        <view class="activity-info">
+          <text class="activity-name">{{item.activity.name}}</text>
+          <text class="activity-time">{{formatTime(item.activity_date)}}</text>
+        </view>
+        <view class="activity-stats">
+          <text class="carbon-value text-primary">-{{item.carbon_saved}} kg</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

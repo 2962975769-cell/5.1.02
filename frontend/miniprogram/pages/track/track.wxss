@@ -1,0 +1,327 @@
+.track-page {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 40rpx;
+}
+
+.mode-selector {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.mode-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.mode-item.active {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+}
+
+.mode-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.mode-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.mode-item.active .mode-text {
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.track-panel {
+  margin-bottom: 20rpx;
+}
+
+.stats-display {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 30rpx 0;
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value-large {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #2E7D32;
+  margin-bottom: 4rpx;
+}
+
+.stat-unit {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 80rpx;
+  background-color: #EEEEEE;
+}
+
+.carbon-info {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+.carbon-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.carbon-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.carbon-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2E7D32;
+  margin-bottom: 4rpx;
+}
+
+.carbon-desc {
+  font-size: 22rpx;
+  color: #558B2F;
+}
+
+.progress-section {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #EEEEEE;
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: #757575;
+  margin-bottom: 12rpx;
+}
+
+.group-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+.group-contribution {
+  font-size: 26rpx;
+  color: #2E7D32;
+}
+
+.map-container {
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+#trackMap {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 12rpx;
+}
+
+.map-legend {
+  padding: 16rpx 0 0;
+  text-align: center;
+}
+
+.legend-text {
+  font-size: 24rpx;
+  color: #757575;
+}
+
+.group-selector {
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.picker-trigger {
+  display: flex;
+  align-items: center;
+}
+
+.group-name-selected {
+  font-size: 26rpx;
+  color: #2E7D32;
+  margin-right: 8rpx;
+}
+
+.arrow {
+  font-size: 20rpx;
+  color: #757575;
+}
+
+.group-list {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #EEEEEE;
+}
+
+.group-option {
+  padding: 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.group-option.selected {
+  background-color: #E8F5E9;
+}
+
+.option-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-text {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.option-name {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.option-theme {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.control-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.control-btn-wrapper {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.start-btn {
+  font-size: 32rpx;
+  padding: 24rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon {
+  margin-right: 12rpx;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 16rpx;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.control-buttons .btn {
+  flex: 1;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+}
+
+.activity-list {
+  margin-bottom: 160rpx;
+}
+
+.activity-items {
+  margin-top: 16rpx;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon-wrapper {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.activity-icon {
+  font-size: 32rpx;
+}
+
+.activity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-name {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.activity-time {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.activity-stats {
+  display: flex;
+  align-items: center;
+}
+
+.carbon-value {
+  font-size: 26rpx;
+  font-weight: 500;
+}

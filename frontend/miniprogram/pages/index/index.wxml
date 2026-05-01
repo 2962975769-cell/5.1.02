@@ -1,0 +1,164 @@
+<view class="page-container">
+  <view class="header-section bg-gradient-primary">
+    <view class="header-content">
+      <view class="user-info">
+        <view class="avatar avatar-large" wx:if="{{!userInfo.avatar_url}}">
+          <text class="avatar-text">{{userInfo.nickname ? userInfo.nickname[0] : '用'}}</text>
+        </view>
+        <image class="avatar avatar-large" wx:else src="{{userInfo.avatar_url}}" mode="aspectFill" />
+        <view class="user-text">
+          <text class="greeting">你好，{{userInfo.nickname || '环保达人'}} 🌱</text>
+          <text class="eco-level">
+            <text class="level-icon">{{dashboard.eco_level.icon}}</text>
+            {{dashboard.eco_level.name}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="carbon-card">
+    <view class="carbon-header">
+      <text class="carbon-title">今日碳减排</text>
+      <text class="carbon-unit">kg CO₂</text>
+    </view>
+    <view class="carbon-value pulse">
+      <text class="value-large">{{dashboard.progress.today}}</text>
+    </view>
+    <view class="carbon-progress">
+      <view class="progress-item">
+        <text class="progress-label">本周</text>
+        <text class="progress-value text-primary text-bold">{{dashboard.progress.week}} kg</text>
+      </view>
+      <view class="progress-divider"></view>
+      <view class="progress-item">
+        <text class="progress-label">本月</text>
+        <text class="progress-value text-primary text-bold">{{dashboard.progress.month}} kg</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-actions card">
+    <view class="card-header">
+      <text class="card-title">快速记录</text>
+    </view>
+    <view class="actions-grid">
+      <view class="action-item" bindtap="quickAction" data-type="walking">
+        <view class="action-icon icon-walking">🚶</view>
+        <text class="action-text">步行</text>
+      </view>
+      <view class="action-item" bindtap="quickAction" data-type="biking">
+        <view class="action-icon icon-biking">🚴</view>
+        <text class="action-text">骑行</text>
+      </view>
+      <view class="action-item" bindtap="quickAction" data-type="vegetarian">
+        <view class="action-icon icon-vegetarian">🥗</view>
+        <text class="action-text">素食</text>
+      </view>
+      <view class="action-item" bindtap="quickAction" data-type="no_plastic">
+        <view class="action-icon icon-plastic">🛍️</view>
+        <text class="action-text">无塑料</text>
+      </view>
+      <view class="action-item" bindtap="quickAction" data-type="public_transport">
+        <view class="action-icon icon-transit">🚌</view>
+        <text class="action-text">公交</text>
+      </view>
+      <view class="action-item" bindtap="openCamera">
+        <view class="action-icon icon-camera">📷</view>
+        <text class="action-text">拍照</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-card card">
+    <view class="card-header">
+      <text class="card-title">我的成就</text>
+      <text class="more-link" bindtap="goToAchievements">查看全部 ></text>
+    </view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-icon-box streak">
+          <text class="stat-icon">🔥</text>
+        </view>
+        <text class="stat-value">{{dashboard.profile.streak_days}}</text>
+        <text class="stat-label">连续打卡</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon-box activity">
+          <text class="stat-icon">⭐</text>
+        </view>
+        <text class="stat-value">{{dashboard.profile.total_activities}}</text>
+        <text class="stat-label">环保活动</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon-box carbon">
+          <text class="stat-icon">🌍</text>
+        </view>
+        <text class="stat-value">{{dashboard.profile.total_carbon_saved}}</text>
+        <text class="stat-label">累计减碳(kg)</text>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon-box achievement">
+          <text class="stat-icon">🏆</text>
+        </view>
+        <text class="stat-value">{{dashboard.achievements.unlocked.length}}</text>
+        <text class="stat-label">解锁成就</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="heatmap-card card" wx:if="{{dashboard.heatmap && dashboard.heatmap.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">减碳热力图</text>
+    </view>
+    <view class="heatmap-container">
+      <view class="heatmap-week">
+        <view class="heatmap-day" wx:for="{{dashboard.heatmap}}" wx:key="date">
+          <view class="heatmap-cell" 
+                style="background-color: {{getHeatmapColor(item.intensity)}};"
+                data-index="{{index}}">
+          </view>
+          <text class="heatmap-date">{{formatDate(item.date)}}</text>
+        </view>
+      </view>
+      <view class="heatmap-legend">
+        <text class="legend-label">少</text>
+        <view class="legend-colors">
+          <view class="legend-color" style="background-color: #E8F5E9;"></view>
+          <view class="legend-color" style="background-color: #A5D6A7;"></view>
+          <view class="legend-color" style="background-color: #66BB6A;"></view>
+          <view class="legend-color" style="background-color: #43A047;"></view>
+          <view class="legend-color" style="background-color: #2E7D32;"></view>
+        </view>
+        <text class="legend-label">多</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="next-achievement card" wx:if="{{dashboard.achievements.next}}">
+    <view class="card-header">
+      <text class="card-title">下一个成就</text>
+    </view>
+    <view class="achievement-progress">
+      <view class="achievement-info">
+        <text class="achievement-icon">{{dashboard.achievements.next.icon}}</text>
+        <view class="achievement-text">
+          <text class="achievement-name">{{dashboard.achievements.next.name}}</text>
+          <text class="achievement-desc">{{dashboard.achievements.next.description}}</text>
+        </view>
+      </view>
+      <view class="progress-wrapper">
+        <view class="progress-bar">
+          <view class="progress-bar-fill" style="width: {{dashboard.achievements.next.progress * 100}}%;"></view>
+        </view>
+        <text class="progress-text">{{formatProgress(dashboard.achievements.next)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!isLoggedIn}}">
+    <text class="empty-icon">🌱</text>
+    <text class="empty-text">登录开始你的低碳之旅</text>
+    <button class="btn btn-primary btn-large mt-30" bindtap="handleLogin">立即登录</button>
+  </view>
+</view>

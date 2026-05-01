@@ -1,0 +1,155 @@
+<view class="camera-page">
+  <view class="camera-container">
+    <camera 
+      wx:if="{{!capturedImage}}"
+      device-position="back" 
+      flash="{{flashMode}}"
+      binderror="onCameraError"
+      class="camera-preview"
+    />
+    
+    <view class="preview-image-wrapper" wx:else>
+      <image class="preview-image" src="{{capturedImage}}" mode="aspectFill" />
+    </view>
+
+    <view class="camera-overlay">
+      <view class="scan-frame">
+        <view class="corner top-left"></view>
+        <view class="corner top-right"></view>
+        <view class="corner bottom-left"></view>
+        <view class="corner bottom-right"></view>
+      </view>
+      <text class="scan-hint" wx:if="{{!capturedImage}}">将物品放入框内</text>
+    </view>
+  </view>
+
+  <view class="control-panel">
+    <view class="control-left" bindtap="switchFlash">
+      <text class="flash-icon">{{flashMode === 'auto' ? '⚡' : flashMode === 'on' ? '💡' : '🌙'}}</text>
+      <text class="control-text">{{flashMode === 'auto' ? '自动' : flashMode === 'on' ? '开启' : '关闭'}}</text>
+    </view>
+
+    <view class="capture-btn-wrapper" wx:if="{{!capturedImage}}">
+      <view class="capture-btn" bindtap="takePhoto">
+        <view class="capture-btn-inner"></view>
+      </view>
+    </view>
+
+    <view class="action-buttons" wx:else>
+      <view class="action-btn secondary" bindtap="retakePhoto">
+        <text class="action-icon">🔄</text>
+        <text class="action-text">重拍</text>
+      </view>
+      <view class="action-btn primary" bindtap="analyzePhoto">
+        <text class="action-icon">🔍</text>
+        <text class="action-text">识别</text>
+      </view>
+    </view>
+
+    <view class="control-right" bindtap="chooseFromAlbum">
+      <text class="album-icon">🖼️</text>
+      <text class="control-text">相册</text>
+    </view>
+  </view>
+
+  <view class="result-modal" wx:if="{{showResult}}">
+    <view class="result-content fade-in">
+      <view class="result-header">
+        <view class="eco-score-circle" style="background: conic-gradient(#4CAF50 {{result.eco_score * 3.6}}deg, #E0E0E0 0deg);">
+          <view class="score-inner">
+            <text class="score-value">{{result.eco_score}}</text>
+            <text class="score-label">环保指数</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-item primary-item" wx:if="{{result.primary}}">
+        <view class="item-icon">
+          <text class="icon-text">{{getItemIcon(result.primary.category)}}</text>
+        </view>
+        <view class="item-info">
+          <text class="item-name">{{result.primary.name}}</text>
+          <text class="item-category">{{result.primary.category}}</text>
+        </view>
+        <view class="item-meta">
+          <text class="confidence">{{(result.primary.confidence * 100).toFixed(0)}}%</text>
+          <view class="carbon-badge {{result.primary.carbon_impact < 0 ? 'positive' : 'negative'}}">
+            <text>{{result.primary.carbon_impact < 0 ? '+' : ''}}{{Math.abs(result.primary.carbon_impact).toFixed(2)}} kg</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="alternatives-section" wx:if="{{result.alternatives && result.alternatives.length > 0}}">
+        <text class="section-title">其他可能</text>
+        <view class="alternative-list">
+          <view class="alternative-item" wx:for="{{result.alternatives}}" wx:key="label">
+            <text class="alt-name">{{item.name}}</text>
+            <text class="alt-confidence">{{(item.confidence * 100).toFixed(0)}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="suggestion-card" wx:if="{{result.suggestion}}">
+        <view class="suggestion-header">
+          <text class="suggestion-icon">💡</text>
+          <text class="suggestion-title">环保建议</text>
+        </view>
+        <text class="suggestion-text">{{result.suggestion.suggestion}}</text>
+        <view class="suggestion-action" wx:if="{{result.suggestion.action}}">
+          <text class="action-label">建议行动:</text>
+          <text class="action-text text-primary">{{result.suggestion.action}}</text>
+        </view>
+        <view class="potential-carbon" wx:if="{{result.suggestion.carbon_potential > 0}}">
+          <text class="potential-text">潜在减碳: </text>
+          <text class="potential-value text-primary">{{result.suggestion.carbon_potential}} kg CO₂</text>
+        </view>
+      </view>
+
+      <view class="reward-section" wx:if="{{result.activity_recorded}}">
+        <view class="reward-badge">
+          <text class="reward-icon">🎉</text>
+          <view class="reward-text">
+            <text class="reward-title">活动已记录</text>
+            <text class="reward-desc">减少碳排放 {{result.carbon_saved}} kg</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-actions">
+        <view class="result-btn secondary" bindtap="closeResult">
+          <text class="btn-text">关闭</text>
+        </view>
+        <view class="result-btn primary" bindtap="saveAndShare">
+          <text class="btn-text">分享成就</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-mask" wx:if="{{isAnalyzing}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">正在分析中...</text>
+    </view>
+  </view>
+
+  <view class="tips-card card">
+    <view class="card-header">
+      <text class="card-title">识别小贴士</text>
+    </view>
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-number">1</text>
+        <text class="tip-text">确保物品在光线充足的环境下</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">2</text>
+        <text class="tip-text">将物品对准取景框中央</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">3</text>
+        <text class="tip-text">可识别: 塑料瓶、包装袋、食物等</text>
+      </view>
+    </view>
+  </view>
+</view>

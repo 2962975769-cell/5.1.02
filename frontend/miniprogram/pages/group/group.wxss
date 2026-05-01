@@ -1,0 +1,518 @@
+.group-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.themes-section {
+  margin-bottom: 20rpx;
+}
+
+.themes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10rpx;
+}
+
+.theme-item {
+  width: 33.33%;
+  padding: 10rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.theme-item.active {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+}
+
+.theme-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.theme-name {
+  font-size: 24rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.theme-count {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.tabs-section {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  position: relative;
+}
+
+.tab.active {
+  background-color: #E8F5E9;
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.tab.active .tab-text {
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.tab-indicator {
+  width: 40rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #4CAF50, #2E7D32);
+  border-radius: 3rpx;
+  margin-top: 8rpx;
+}
+
+.groups-list {
+  min-height: 400rpx;
+}
+
+.group-card {
+  margin-bottom: 20rpx;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.theme-badge {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.theme-badge.no_plastic {
+  background-color: #E3F2FD;
+}
+
+.theme-badge.vegetarian {
+  background-color: #FCE4EC;
+}
+
+.theme-badge.green_transport {
+  background-color: #E8F5E9;
+}
+
+.theme-badge.energy_saving {
+  background-color: #FFF8E1;
+}
+
+.theme-badge.recycling {
+  background-color: #F3E5F5;
+}
+
+.theme-badge.local_food {
+  background-color: #FFF3E0;
+}
+
+.theme-icon-badge {
+  font-size: 24rpx;
+  margin-right: 6rpx;
+}
+
+.theme-name-badge {
+  font-size: 22rpx;
+  color: #666666;
+}
+
+.member-badge {
+  display: flex;
+  align-items: center;
+}
+
+.member-icon {
+  font-size: 24rpx;
+  margin-right: 6rpx;
+}
+
+.member-count {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.group-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.group-desc {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 20rpx;
+  display: block;
+  line-height: 1.5;
+}
+
+.group-progress {
+  margin-bottom: 20rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.progress-label {
+  font-size: 24rpx;
+  color: #757575;
+}
+
+.progress-value {
+  font-size: 24rpx;
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background-color: #E0E0E0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  border-radius: 6rpx;
+}
+
+.group-stats {
+  display: flex;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.group-stats .stat {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2E7D32;
+  margin-right: 4rpx;
+}
+
+.stat-unit {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #999999;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  background-color: #F5F5F5;
+}
+
+.status-text.joined {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #BDBDBD;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #E0E0E0;
+  border-top-color: #4CAF50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.create-fab {
+  position: fixed;
+  bottom: 40rpx;
+  right: 40rpx;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(46, 125, 50, 0.3);
+  z-index: 100;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.fab-icon {
+  font-size: 36rpx;
+  color: #FFFFFF;
+  margin-right: 10rpx;
+}
+
+.fab-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.create-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.close-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #999999;
+}
+
+.form-section {
+  padding: 30rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+  display: block;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background-color: #F8F8F8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.theme-selector {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -8rpx;
+}
+
+.theme-option {
+  width: 33.33%;
+  padding: 8rpx;
+  box-sizing: border-box;
+}
+
+.theme-option .opt-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+  display: block;
+  text-align: center;
+}
+
+.theme-option .opt-name {
+  font-size: 22rpx;
+  color: #666666;
+  display: block;
+  text-align: center;
+}
+
+.theme-option.selected {
+  background-color: #E8F5E9;
+  border-radius: 16rpx;
+}
+
+.theme-option.selected .opt-name {
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.goal-selector {
+  display: flex;
+  gap: 16rpx;
+}
+
+.goal-option {
+  flex: 1;
+  padding: 20rpx;
+  background-color: #F8F8F8;
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.goal-option.selected {
+  background-color: #E8F5E9;
+}
+
+.goal-option .goal-days {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.goal-option.selected .goal-days {
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 180rpx;
+  padding: 20rpx 24rpx;
+  background-color: #F8F8F8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  text-align: center;
+}
+
+.modal-btn.primary {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+}
+
+.modal-btn.secondary {
+  background-color: #F5F5F5;
+}
+
+.modal-btn .btn-text {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.modal-btn.primary .btn-text {
+  color: #FFFFFF;
+}
+
+.modal-btn.secondary .btn-text {
+  color: #666666;
+}
