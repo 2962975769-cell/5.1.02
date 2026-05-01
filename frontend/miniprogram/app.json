@@ -1,0 +1,74 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/track/track",
+    "pages/camera/camera",
+    "pages/group/group",
+    "pages/group-detail/group-detail",
+    "pages/profile/profile",
+    "pages/achievements/achievements"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2E7D32",
+    "navigationBarTitleText": "低碳生活家",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#E8F5E9"
+  },
+  "tabBar": {
+    "color": "#757575",
+    "selectedColor": "#2E7D32",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/track/track",
+        "text": "追踪",
+        "iconPath": "assets/icons/track.png",
+        "selectedIconPath": "assets/icons/track-active.png"
+      },
+      {
+        "pagePath": "pages/camera/camera",
+        "text": "识别",
+        "iconPath": "assets/icons/camera.png",
+        "selectedIconPath": "assets/icons/camera-active.png"
+      },
+      {
+        "pagePath": "pages/group/group",
+        "text": "小组",
+        "iconPath": "assets/icons/group.png",
+        "selectedIconPath": "assets/icons/group-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录您的出行轨迹和计算碳减排量"
+    },
+    "scope.camera": {
+      "desc": "用于拍摄物品进行环保识别"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "用于保存识别结果"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation",
+    "onLocationChange"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

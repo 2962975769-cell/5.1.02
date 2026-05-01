@@ -1,0 +1,349 @@
+.achievements-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 40rpx;
+}
+
+.stats-header {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  padding: 40rpx 30rpx;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.stats-header .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-header .stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.stats-header .stat-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stats-header .stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.tabs-section {
+  display: flex;
+  background: #FFFFFF;
+  padding: 10rpx 20rpx;
+}
+
+.tabs-section .tab {
+  flex: 1;
+  padding: 20rpx;
+  text-align: center;
+  border-radius: 12rpx;
+}
+
+.tabs-section .tab.active {
+  background-color: #E8F5E9;
+}
+
+.tabs-section .tab-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.tabs-section .tab.active .tab-text {
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.achievements-list {
+  padding: 20rpx;
+}
+
+.achievement-card {
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.achievement-left {
+  margin-right: 20rpx;
+}
+
+.achievement-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.achievement-icon.unlocked {
+  background: linear-gradient(135deg, #FFD700, #FFA000);
+}
+
+.achievement-icon.locked {
+  background-color: #E0E0E0;
+  opacity: 0.6;
+}
+
+.achievement-icon .icon-text {
+  font-size: 48rpx;
+}
+
+.achievement-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.achievement-name.locked-text {
+  color: #999999;
+}
+
+.achievement-desc {
+  font-size: 24rpx;
+  color: #757575;
+  margin-bottom: 12rpx;
+}
+
+.achievement-desc.locked-text {
+  color: #BDBDBD;
+}
+
+.unlock-time {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar-small {
+  flex: 1;
+  height: 8rpx;
+  background-color: #E0E0E0;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-right: 16rpx;
+}
+
+.progress-fill-small {
+  height: 100%;
+  background-color: #BDBDBD;
+  border-radius: 4rpx;
+}
+
+.progress-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.achievement-right {
+  margin-left: 20rpx;
+}
+
+.reward-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+  border-radius: 16rpx;
+}
+
+.reward-icon {
+  font-size: 28rpx;
+  margin-bottom: 4rpx;
+}
+
+.reward-points {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #F57C00;
+}
+
+.lock-icon {
+  font-size: 40rpx;
+  opacity: 0.5;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #BDBDBD;
+}
+
+.discounts-section {
+  padding: 20rpx;
+}
+
+.section-title-wrapper {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.discount-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.discount-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.discount-main {
+  display: flex;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+}
+
+.discount-value-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.discount-merchant {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #E65100;
+  margin-bottom: 12rpx;
+}
+
+.discount-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #BF360C;
+}
+
+.discount-code-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.code-label {
+  font-size: 22rpx;
+  color: #FFB74D;
+  margin-bottom: 8rpx;
+}
+
+.discount-code {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #E65100;
+  letter-spacing: 4rpx;
+  margin-bottom: 12rpx;
+}
+
+.copy-btn {
+  padding: 8rpx 20rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 12rpx;
+}
+
+.copy-text {
+  font-size: 22rpx;
+  color: #E65100;
+}
+
+.discount-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: #FFFFFF;
+}
+
+.valid-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.status-text {
+  font-size: 22rpx;
+  color: #999999;
+  padding: 4rpx 12rpx;
+  background-color: #F5F5F5;
+  border-radius: 8rpx;
+}
+
+.status-text.active {
+  color: #2E7D32;
+  background-color: #E8F5E9;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #E0E0E0;
+  border-top-color: #4CAF50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+}

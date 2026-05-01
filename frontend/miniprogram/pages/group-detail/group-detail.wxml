@@ -1,0 +1,105 @@
+<view class="group-detail-page">
+  <view class="group-header" wx:if="{{group}}">
+    <view class="header-content">
+      <view class="theme-icon-large">{{getThemeIcon(group.theme)}}</view>
+      <view class="header-info">
+        <text class="group-name">{{group.name}}</text>
+        <view class="group-meta">
+          <text class="theme-tag">{{group.theme}}</text>
+          <text class="member-info">👥 {{group.member_count}}人</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-card card" wx:if="{{group}}">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value-large">{{group.group_total_carbon || 0}}</text>
+        <text class="stat-label">累计减碳(kg)</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value-large">{{group.goal_days}}</text>
+        <text class="stat-label">目标天数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value-large">{{group.my_progress ? group.my_progress.completed_days : 0}}</text>
+        <text class="stat-label">已完成天数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="my-progress card" wx:if="{{group && group.is_member}}">
+    <view class="card-header">
+      <text class="card-title">我的进度</text>
+    </view>
+    <view class="progress-display">
+      <view class="progress-circle" style="background: conic-gradient(#4CAF50 {{myProgressPercent}}deg, #E0E0E0 0deg);">
+        <view class="circle-inner">
+          <text class="circle-value">{{group.my_progress ? group.my_progress.completed_days : 0}}</text>
+          <text class="circle-label">/{{group.goal_days}}天</text>
+        </view>
+      </view>
+      <view class="progress-stats">
+        <view class="progress-stat">
+          <text class="stat-num">{{group.my_progress ? group.my_progress.total_carbon_saved : 0}}</text>
+          <text class="stat-desc">减碳(kg)</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="heatmap-section card" wx:if="{{group && group.heatmap}}">
+    <view class="card-header">
+      <text class="card-title">小组热力图</text>
+    </view>
+    <view class="heatmap-display">
+      <view class="heatmap-row" wx:for="{{group.heatmap}}" wx:key="date">
+        <text class="heatmap-date">{{formatDate(item.date)}}</text>
+        <view class="heatmap-cell" style="background-color: {{getHeatmapColor(item.intensity)}}; width: {{item.intensity * 100}}%;"></view>
+        <text class="heatmap-value">{{item.carbon_saved}} kg</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="leaderboard-section card" wx:if="{{group && group.leaderboard}}">
+    <view class="card-header">
+      <text class="card-title">排行榜</text>
+    </view>
+    <view class="leaderboard-list">
+      <view class="leaderboard-item" wx:for="{{group.leaderboard}}" wx:key="user.id">
+        <view class="rank-badge {{index < 3 ? 'top-' + (index + 1) : ''}}">
+          <text class="rank-text">{{index < 3 ? getTopRankIcon(index) : (index + 1)}}</text>
+        </view>
+        <view class="user-info">
+          <image class="avatar" src="{{item.user.avatar_url}}" wx:if="{{item.user.avatar_url}}" />
+          <view class="avatar-placeholder" wx:else>
+            <text class="avatar-text">{{item.user.nickname ? item.user.nickname[0] : '用'}}</text>
+          </view>
+          <view class="user-text">
+            <text class="user-name">{{item.user.nickname}}</text>
+            <text class="user-stats">{{item.completed_days}}天 | {{item.total_carbon_saved}} kg</text>
+          </view>
+        </view>
+        <view class="carbon-value">
+          <text class="carbon-num">{{item.total_carbon_saved}}</text>
+          <text class="carbon-unit">kg</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-section">
+    <view class="join-btn btn btn-primary btn-block {{group.is_member ? 'member' : ''}}" 
+          bindtap="toggleMembership" wx:if="{{group}}">
+      <text class="btn-text">{{group.is_member ? '退出小组' : '加入小组'}}</text>
+    </view>
+  </view>
+
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

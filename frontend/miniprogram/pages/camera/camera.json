@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "环保识别",
+  "permission": {
+    "scope.camera": {
+      "desc": "用于拍摄物品进行环保识别"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "用于保存识别结果"
+    }
+  }
+}
